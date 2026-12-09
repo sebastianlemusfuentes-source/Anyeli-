@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Quieres ser mi novia? 💗</title>
+  <style>
+    :root{
+      --bg1:#2C0E3B;
+      --bg2:#6B0F3B;
+      --card: rgba(255,255,255,.10);
+      --card2: rgba(255,255,255,.16);
+      --text: #fff;
+      --muted: rgba(255,255,255,.85);
+      --btn1:#ff4fa3;
+      --btn2:#ffd166;
+      --shadow: rgba(0,0,0,.35);
+    }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: radial-gradient(1200px 600px at 20% 10%, rgba(255,255,255,.12), transparent 55%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      padding: 18px;
+    }
+    .wrap{
+      width:min(720px, 100%);
+      text-align:center;
+    }
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 22px;
+      padding: 28px 18px;
+      box-shadow: 0 18px 50px var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    h1{
+      margin: 8px 0 10px;
+      font-size: clamp(26px, 4vw, 42px);
+      line-height:1.05;
+      letter-spacing:.2px;
+    }
+    p{
+      margin: 12px auto;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: clamp(15px, 2.2vw, 18px);
+    }
+    .sparkle{
+      display:inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.16);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .buttons{
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 18px;
+    }
+    button{
+      border:none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 16px;
+      cursor:pointer;
+      font-weight: 700;
+      transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+    }
+    button:active{ transform: translateY(1px) scale(.99); }
+    #yes{
+      background: linear-gradient(135deg, #ff4fa3, #ff7bd1);
+      color: #1a0b18;
+    }
+    #no{
+      background: linear-gradient(135deg, #ffd166, #ffe9a3);
+      color: #2b1c00;
+    }
+    .msg{
+      margin-top: 18px;
+      font-size: 18px;
+      font-weight: 700;
+      min-height: 28px;
+    }
+    .heart{
+      font-size: 28px;
+      margin-top: 8px;
+      animation: beat 1.2s infinite;
+    }
+    @keyframes beat{
+      0%, 100%{ transform: scale(1); }
+      45%{ transform: scale(1.08); }
+    }
+    .small{
+      margin-top: 10px;
+      opacity:.85;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="sparkle">para Anyeli 💗</div>
+      <h1>¿Quieres ser mi novia? 🥺✨</h1>
+      <p>
+        Desde que te conocí me dan ganas de sonreír más seguido.
+        Si tú me das tu <b>sí</b>, prometo cuidarte, respetarte y hacerte feliz.
+        <br/><br/>
+        ¿Te late? 💞
+      </p>
+
+      <div class="buttons">
+        <button id="yes">Sí 💗</button>
+        <button id="no">No 🥺</button>
+      </div>
+
+      <div class="msg" id="msg"></div>
+      <div class="heart" id="heart" style="display:none;">💗</div>
+      <div class="small">*Nadie se enoja, solo te estoy diciendo lo que siento.</div>
+    </div>
+  </div>
+
+  <script>
+    const msg = document.getElementById("msg");
+    const heart = document.getElementById("heart");
+
+    document.getElementById("yes").addEventListener("click", () => {
+      msg.innerHTML = "¡Aaaaa! Te quiero muchísimo, ya soy feliz 😭💘";
+      heart.style.display = "inline-block";
+      confettiFake();
+    });
+
+    document.getElementById("no").addEventListener("click", () => {
+      msg.textContent = "Gracias por decirme la verdad… igual me importas un montón 🫶";
+      heart.style.display = "none";
+    });
+
+    // confetti simple sin librerías
+    function confettiFake(){
+      const colors = ["#ff4fa3","#ffd166","#7cf7ff","#b8ff6a","#ffffff"];
+      for(let i=0;i<80;i++){
+        const c = document.createElement("div");
+        c.style.position="fixed";
+        c.style.left = (Math.random()*100)+"vw";
+        c.style.top = "-10px";
+        c.style.width = (4+Math.random()*6)+"px";
+        c.style.height = (8+Math.random()*14)+"px";
+        c.style.background = colors[Math.floor(Math.random()*colors.length)];
+        c.style.borderRadius = "4px";
+        c.style.zIndex = "9999";
+        c.style.transform = `rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(c);
+
+        const duration = 800 + Math.random()*900;
+        const dx = (Math.random()*140 - 70);
+        const dy = 80 + Math.random()*220;
+
+        c.animate(
+          [{ transform: `translate(0,0) rotate(0deg)`, opacity: 1 },
+           { transform: `translate(${dx}px, ${dy}px) rotate(${Math.random()*720}deg)`, opacity: 0.1 }],
+          { duration, easing: "ease-out" }
+        ).onfinish = () => c.remove();
+      }
+    }
+  </script>
+</body>
+</html>
